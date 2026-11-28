@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -77,6 +78,7 @@ namespace UnityFramework_Core.Script
             return null;
         }
     }
+    [Serializable]
     public class PackageInfor
     {
         public string name;

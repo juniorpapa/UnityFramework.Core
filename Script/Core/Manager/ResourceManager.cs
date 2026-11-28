@@ -18,6 +18,7 @@ namespace UnityFramework_Core
     public class ResourceManager : IResourceManager
     {
         private ConcurrentDictionary<string, GameResource> _gameResource_ = new ConcurrentDictionary<string, GameResource>();
+        public readonly object r_resourceLock = new object();
         public int replace { get; set; } = 16;
 
         public ConcurrentDictionary<string, GameResource> GetAllResouce()
@@ -26,51 +27,50 @@ namespace UnityFramework_Core
         }
         public bool DeleteAllResouce()
         {
-            try
+            lock (r_resourceLock)
             {
-                foreach (var _kvp in GetAllResouce())
+                try
                 {
-                    _kvp.Value.Delete();
+                    foreach (var _kvp in _gameResource_)
+                    {
+                        _kvp.Value.Delete();
+                    }
+                    _gameResource_.Clear();
                 }
-            }
-            catch
-            {
-                return false;
-            }
-            finally
-            {
-
+                catch
+                {
+                    return false;
+                }
             }
             return true;
         }
 
         public short GetResource(string _name, Action<object> _callback, out object _obj)
         {
+            _obj = null;
             if (!_gameResource_.TryGetValue(_name, out var _v))
             {
-                _obj = null;
                 return -1;
             }
-            switch (_v.state)
+            lock (_v.r_lock)
             {
-                case 0:
-                    _obj = null;
-                    _v.waitLoaded += _callback;
-                    return _v.state;
-                case 1:
-                    _obj = null;
-                    _v.waitLoaded += _callback;
-                    return _v.state;
-                case 2:
-                    _obj = _v.obj;
-                    _v.holder++;
-                    return _v.state;
-                case 3:
-                    _obj = null;
-                    return _v.state;
-                default:
-                    _obj = null;
-                    return _v.state;
+                switch (_v.state)
+                {
+                    case 0:
+                        if (_callback != null) _v.waitLoaded += _callback;
+                        return _v.state;
+                    case 1:
+                        if (_callback != null) _v.waitLoaded += _callback;
+                        return _v.state;
+                    case 2:
+                        _obj = _v.obj;
+                        _v.holder++;
+                        return _v.state;
+                    case 3:
+                        return _v.state;
+                    default:
+                        return _v.state;
+                }
             }
         }
         public short GetResource(string _name, Action<object> _callback, bool _replace, out object _obj)
@@ -87,22 +87,25 @@ namespace UnityFramework_Core
                 _name = _v.replace;
             }
             if (_v == null) return -2;
-            switch (_v.state)
+            lock (_v.r_lock)
             {
-                case 0:
-                    _v.waitLoaded += _callback;
-                    return _v.state;
-                case 1:
-                    _v.waitLoaded += _callback;
-                    return _v.state;
-                case 2:
-                    _obj = _v.obj;
-                    _v.holder++;
-                    return _v.state;
-                case 3:
-                    return _v.state;
-                default:
-                    return _v.state;
+                switch (_v.state)
+                {
+                    case 0:
+                        if (_callback != null) _v.waitLoaded += _callback;
+                        return _v.state;
+                    case 1:
+                        if (_callback != null) _v.waitLoaded += _callback;
+                        return _v.state;
+                    case 2:
+                        _obj = _v.obj;
+                        _v.holder++;
+                        return _v.state;
+                    case 3:
+                        return _v.state;
+                    default:
+                        return _v.state;
+                }
             }
         }
         public bool SaveResource(string _name, GameResource _r)
@@ -116,12 +119,15 @@ namespace UnityFramework_Core
             {
                 return false;
             }
-            _gameResource_.TryUpdate(_name, _r, _v);
-            return true;
+            return _gameResource_.TryUpdate(_name, _r, _v);
         }
         public bool DeleteResource(string _name)
         {
-            if (!_gameResource_.TryGetValue(_name, out var _v)) return false;
+            GameResource _v;
+            lock (r_resourceLock)
+            {
+                if (!_gameResource_.TryRemove(_name, out _v)) return false;
+            }
             _v.Delete();
             return true;
         }
@@ -142,6 +148,7 @@ namespace UnityFramework_Core
     {
         public override void Loaded(object _obj)
         {
+            Action<object> _toCall = null;
             lock (r_lock)
             {
                 if (_obj == null)
@@ -149,19 +156,22 @@ namespace UnityFramework_Core
                     state = 3;
                     return;
                 }
-                waitLoaded?.Invoke(_obj);
                 state = 2;
+                obj = _obj;
+                _toCall = waitLoaded;
+                waitLoaded = null;
             }
+            _toCall?.Invoke(_obj);
         }
         public override void Delete()
         {
-
         }
     }
     public class GameResource_AssetBundle : GameResource
     {
         public override void Loaded(object _obj)
         {
+            Action<object> _toCall = null;
             lock (r_lock)
             {
                 if (_obj == null)
@@ -169,19 +179,25 @@ namespace UnityFramework_Core
                     state = 3;
                     return;
                 }
-                waitLoaded?.Invoke(_obj);
                 state = 2;
+                obj = _obj;
+                _toCall = waitLoaded;
+                waitLoaded = null;
             }
+            _toCall?.Invoke(_obj);
         }
         public override void Delete()
         {
-            if (obj != null && obj is AssetBundle) (obj as AssetBundle).Unload(false);
+            object _o;
+            lock (r_lock) { _o = obj; }
+            if (_o != null && _o is AssetBundle) (_o as AssetBundle).Unload(false);
         }
     }
     public class GameResource_UnityEngineObject : GameResource
     {
         public override void Loaded(object _obj)
         {
+            Action<object> _toCall = null;
             lock (r_lock)
             {
                 if (_obj == null)
@@ -189,13 +205,18 @@ namespace UnityFramework_Core
                     state = 3;
                     return;
                 }
-                waitLoaded?.Invoke(_obj);
                 state = 2;
+                obj = _obj;
+                _toCall = waitLoaded;
+                waitLoaded = null;
             }
+            _toCall?.Invoke(_obj);
         }
         public override void Delete()
         {
-            UnityEngine.Object.Destroy((obj as UnityEngine.Object));
+            object _o;
+            lock (r_lock) { _o = obj; }
+            if (_o != null) UnityEngine.Object.Destroy((_o as UnityEngine.Object));
         }
     }
 }

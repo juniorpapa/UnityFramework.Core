@@ -118,9 +118,6 @@ namespace UnityFramework_Core.Script
             if (GUILayout.Button("Enter", GUILayout.ExpandWidth(false)))
             {
                 Enter();
-
-
-
                 consoleInput = "";
             }
             if (GUILayout.Button("Clear", GUILayout.ExpandWidth(false)))

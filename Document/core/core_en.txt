@@ -1,7 +1,6 @@
-UnityFramework_Core v1.5
+UnityFramework_Core v1.7
 
-v1.5 merges the original juniorpapa/UnityFramework_Core2.0 with this project (by directly overwriting with the latest files from 2.0 and deleting the old UnityFramework_Core2.0 project).
-OldKeyInput was modified to make the code easier to extend and decouple. NewKeyInput has been temporarily removed. Some issues in other files were fixed.
+v1.7 fixed some issues from v1.6 and add lock for gameResouce and eventManager.
 The code is under Core/Script. The folder is misspelled as Scrpit (missing an “s”); I only just noticed it, so I’m lazy to change it.
 This project is for learning and exchange only; it is not recommended for use.
 

@@ -29,11 +29,13 @@ namespace UnityFramework_Core.Script
             var _cw = _g.AddComponent<ConsoleWindow>();
             _cw.environment = _e;
             var _oldK = _g.AddComponent<OldKeyInput>();
+            _e.scripts.Add("OldKeyInput", _oldK);
             _log.logs.Add("Initialization complete");
+
+            _e.scripts.Add("Storage", new Storage());
 
             _oldK.environment = _e;
             _oldK.keys = new System.Collections.Generic.Dictionary<string, KeyEvent>();
-
         };
         public bool AddScripts()
         {
