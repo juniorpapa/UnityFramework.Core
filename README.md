@@ -1,6 +1,6 @@
 # UnityFramework_Core v1.7
 
-v1.7 fixed some issues from v1.6 and add locks for gameResource and eventManager.
+v1.7 fixed some issues from v1.6 and add locks for resourceManager and eventManager.
 
 ## Core Classes
 
