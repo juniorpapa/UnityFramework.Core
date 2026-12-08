@@ -1,6 +1,7 @@
-# UnityFramework_Core v1.7
+UnityFramework_Core v1.8
 
-v1.7 fixed some issues from v1.6 and add locks for resourceManager and eventManager.
+Change the project name from 'UnityFramework_Core' to 'UnityFramework.Core'.
+Move the scripts from the original 'UnityFramework_Core' namespace to 'UnityFramework.Core'.
 
 ## Core Classes
 
