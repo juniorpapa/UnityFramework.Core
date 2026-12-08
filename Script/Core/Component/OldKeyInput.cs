@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UnityFramework_Core.Script
+namespace UnityFramework.Core.Script
 {
     public interface IKeyInput : IGameScript
     {
-        public UnityFramework_Core.Environment environment { get; set; }
+        public Core.Environment environment { get; set; }
         public Dictionary<string, KeyEvent> keys { get; set; }
         public void Clear();
         public void Create();
@@ -15,7 +15,7 @@ namespace UnityFramework_Core.Script
         public string scriptName { get; set; } = "OldKeyInput";
         public bool isMonoBehaviour { get; set; } = true;
 
-        public UnityFramework_Core.Environment environment { get; set; }
+        public Core.Environment environment { get; set; }
         public Dictionary<string, KeyEvent> keys { get; set; }
         public void Clear()
         {

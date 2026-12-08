@@ -1,8 +1,7 @@
-UnityFramework_Core v1.7
+UnityFramework_Core v1.8
 
-v1.7 fixed some issues from v1.6 and add lock for gameResouce and eventManager.
-The code is under Core/Script. The folder is misspelled as Scrpit (missing an “s”); I only just noticed it, so I’m lazy to change it.
-This project is for learning and exchange only; it is not recommended for use.
+Change the project name from 'UnityFramework_Core' to 'UnityFramework.Core'.
+Move the scripts from the original 'UnityFramework_Core' namespace to 'UnityFramework.Core'.
 
 Class	Purpose
 EventManager	Stores and manages in-game events.

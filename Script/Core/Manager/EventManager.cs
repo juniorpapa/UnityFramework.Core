@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using UnityFramework_Core.Script;
+using UnityFramework.Core.Script;
 
-namespace UnityFramework_Core
+namespace UnityFramework.Core
 {
     public interface IEventManager
     {

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace UnityFramework_Core
+namespace UnityFramework.Core
 {
     namespace Script
     {

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UnityFramework_Core.Script
+namespace UnityFramework.Core.Script
 {
     public interface IGameLog : IGameScript
     {

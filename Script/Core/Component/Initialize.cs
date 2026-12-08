@@ -1,13 +1,15 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 
-namespace UnityFramework_Core.Script
+namespace UnityFramework.Core.Script
 {
     public interface IInitialize : IGameScript
     {
         public bool InitializeGame(object _obj = null);
         public Action<object> initializeAction { get; set; }
-        public Action<UnityFramework_Core.Environment> evnAction { get; set; }
+        public Action<Core.Environment> evnAction { get; set; }
     }
     public class Initialize : MonoBehaviour, IInitialize
     {
@@ -15,7 +17,7 @@ namespace UnityFramework_Core.Script
         public bool isMonoBehaviour { get; set; } = true;
 
         public Action<object> initializeAction { get; set; }
-        public Action<UnityFramework_Core.Environment> evnAction { get; set; } = _e =>
+        public Action<Core.Environment> evnAction { get; set; } = _e =>
         {
             _e.useConsole = true;
             _e.eventManager = new EventManager();
@@ -44,7 +46,7 @@ namespace UnityFramework_Core.Script
                 GameObject _gameObject = new GameObject("GAMEENV");
                 DontDestroyOnLoad(_gameObject);
                 Environment _env = _gameObject.AddComponent<Environment>();
-                _env.environment = new UnityFramework_Core.Environment();
+                _env.environment = new UnityFramework.Core.Environment();
                 evnAction?.Invoke(_env.environment);
                 return true;
             }

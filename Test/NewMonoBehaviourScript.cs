@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityFramework_Core.Script;
+using UnityFramework.Core.Script;
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
@@ -11,11 +11,11 @@ public class NewMonoBehaviourScript : MonoBehaviour
         _s.InitializeGame();
 
         var _ok = GameObject.Find("GAMEENV").GetComponent<OldKeyInput>();
-        _ok.environment = GameObject.Find("GAMEENV").GetComponent<UnityFramework_Core.Script.Environment>().environment;
+        _ok.environment = GameObject.Find("GAMEENV").GetComponent<UnityFramework.Core.Script.Environment>().environment;
         _ok.keys = new System.Collections.Generic.Dictionary<string, KeyEvent>();
         _ok.keys.Add("downA", new KeyEvent() { getKeys = new object[][] { new object[] { KeyCode.A, KeyEvent.keyState.Down } } });
         _ok.Create();
-        var _e = _ok.GetComponent<UnityFramework_Core.Script.Environment>();
+        var _e = _ok.GetComponent<UnityFramework.Core.Script.Environment>();
         _e.environment.eventManager.AddMonitor("downA", (_o) => Debug.Log("AAA"));
     }
 }

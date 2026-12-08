@@ -1,12 +1,12 @@
 using System;
 using UnityEngine;
 
-namespace UnityFramework_Core.Script
+namespace UnityFramework.Core.Script
 {
     public class Environment : MonoBehaviour
     {
         public Int64 gameTick { get; private set; } = 0;
-        public UnityFramework_Core.Environment environment;
+        public Core.Environment environment;
         private void FixedUpdate()
         {
             gameTick++;

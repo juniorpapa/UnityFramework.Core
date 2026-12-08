@@ -1,7 +1,6 @@
-UnityFramework_Core v1.7
-1.7版本修复了一些1.6的问题，并为gameRsource和eventManager增加了锁。
-代码在Core/Script，文件Scrpit忘加s，但我刚刚才发现所以懒得改。
-本项目仅供学习交流，不推荐使用。
+UnityFramework_Core v1.8
+将项目名称从"UnityFramework_Core"更为"UnityFramework.Core"。
+原"UnityFramework_Core"命名空间下的脚本迁移至"UnityFramework.Core"。
 
 Class:			作用:
 EventManager	储存并管理游戏内事件。

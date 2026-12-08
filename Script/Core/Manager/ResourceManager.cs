@@ -2,7 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using UnityEngine;
 
-namespace UnityFramework_Core
+namespace UnityFramework.Core
 {
     public interface IResourceManager
     {

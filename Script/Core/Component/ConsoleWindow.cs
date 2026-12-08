@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UnityFramework_Core.Script
+namespace UnityFramework.Core.Script
 {
     public interface IConsoleWindow : IGameScript
     {
-        public UnityFramework_Core.Environment environment { get; set; }
+        public Core.Environment environment { get; set; }
         public int consoleID { get; set; }
         public string consoleTitle { get; set; }
         public bool consoleState { get; set; }
@@ -38,7 +38,7 @@ namespace UnityFramework_Core.Script
         public Color backgroundColor { get; set; } = Color.black;
         public Color contentColor { get; set; } = Color.green;
         public List<string> consoleLogs { get; set; } = new List<string>();
-        public UnityFramework_Core.Environment environment { get; set; }
+        public Core.Environment environment { get; set; }
         public bool OpenConsole()
         {
             consoleState = true;
