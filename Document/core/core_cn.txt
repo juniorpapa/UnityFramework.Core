@@ -1,0 +1,11 @@
+unityframework.core v1.9
+
+命名规则:
+成员变量    lilium
+私有变量    _lilium_
+静态变量    s_lilium
+只读变量    r_lilium
+局部变量    _lilium
+方法        SayHello
+接口        ISayHello
+类名        Console

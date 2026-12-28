@@ -1,0 +1,11 @@
+unityframework.core v1.9
+
+Naming rules:
+Member variable:      lilium
+Private variable:     _lilium_
+Static variable:      s_lilium
+Read-only variable:   r_lilium
+Local variable:       _lilium
+Method:               SayHello
+Interface:            ISayHello
+Class name:           Console
